@@ -1,4 +1,4 @@
-> **Excerpt** from the private repository `fab-digital-twin`, file `README.md`, at commit `3a016e06d6b1` (2026-11-02).
+> **Excerpt** from the private repository `fab-digital-twin`, file `README.md`, at commit `57eddeec2f3d` (2026-12-14).
 > Published unchanged except for redaction of local paths and private names. Links and file references that point outside this repository do not resolve here.
 
 # Fab Digital Twin
@@ -48,8 +48,17 @@ preventive-maintenance downtime model (T16); a self-written GA/PSO reactive
 strategy (T17); and hot-lot injection (T18), closing the Spring's seam with all
 four dispatch sources observed in one full run.
 
-**Next: Spring 5 · Analytics / AI** — the ETL, the RAG embeddings, the MCP
-tools, the Fab Copilot, and the equipment anomaly model.
+**Spring 5 · Analytics / AI — complete.** The end-of-run ETL to Parquet and
+DuckDB with its KPI records (T19); retrieval over the design documents with a
+local embedding model (T20); six read-only MCP tools (T21); the Fab Copilot
+agent, which must cite evidence it actually received, exercised with test
+doubles (no live provider answer has been obtained) (T22); and an equipment
+anomaly detector, a frozen ONNX model that raises an observation-only trigger
+(T23). The model does not beat the simple baselines in the recorded evaluation;
+what it demonstrates is the mechanism, not predictive skill.
+
+**Next: Spring 6 · UI and Ops** — the dashboard, scenario comparison, the
+Helm deployment and the monitoring demo.
 
 This section tracks Spring-level state only. Which task is in flight, and every
 design ruling in force, lives in `.claude/CLAUDE.md`; the full Spring/Stage/Task

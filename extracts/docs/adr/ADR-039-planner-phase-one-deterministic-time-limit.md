@@ -1,4 +1,4 @@
-> **Excerpt** from the private repository `fab-digital-twin`, file `docs/adr/ADR-039-planner-phase-one-deterministic-time-limit.md`, at commit `3a016e06d6b1` (2026-11-02).
+> **Excerpt** from the private repository `fab-digital-twin`, file `docs/adr/ADR-039-planner-phase-one-deterministic-time-limit.md`, at commit `57eddeec2f3d` (2026-12-14).
 > Published unchanged except for redaction of local paths and private names. Links and file references that point outside this repository do not resolve here.
 
 # ADR-039: Phase 1 of the planner solve gains a deterministic-time limit

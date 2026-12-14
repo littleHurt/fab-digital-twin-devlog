@@ -1,4 +1,4 @@
-> **Excerpt** from the private repository `fab-digital-twin`, file `docs/system_overview_diagrams.md`, at commit `3a016e06d6b1` (2026-11-02).
+> **Excerpt** from the private repository `fab-digital-twin`, file `docs/system_overview_diagrams.md`, at commit `57eddeec2f3d` (2026-12-14).
 > Published unchanged except for redaction of local paths and private names. Links and file references that point outside this repository do not resolve here.
 
 ## 0. Provenance — when this was written, and against what
@@ -206,15 +206,21 @@ Scenarios are input and stress profiles, not product phases. The naming rule is
 |---|---|---|---|
 | **CALM** (low / normal load) | `SCN_DEMO_CALM_FIFO_NONE_SEED42`<br>*baseline comparison* | `SCN_DEMO_CALM_OPT_NONE_SEED42`<br>*planner benefit* | — |
 | **STRESS** (high load) | `SCN_DEMO_STRESS_FIFO_NONE_SEED42`<br>*stress baseline* | `SCN_DEMO_STRESS_OPT_NONE_SEED42`<br>*optimised stress* | `SCN_DEMO_STRESS_OPT_BREAKDOWN_SEED42`<br>*downtime + reactive*<br><br>`SCN_DEMO_STRESS_OPT_HOTLOT_SEED42`<br>*hot-lot precedence* |
-| **STRESS + anomaly model** | — | — | `SCN_DEMO_STRESS_OPT_GNN_SEED42`<br>*anomaly trigger* — **not built by T08** |
+| **STRESS + anomaly model** | — | — | `SCN_DEMO_STRESS_OPT_GNN_SEED42`<br>*anomaly trigger* — built by T23 |
 
 The id list is frozen by `ATT-P0-004`; if this table ever disagrees with it, the
 attachment wins.
 
-**Why the seventh scenario has no config file.** `ATT-P0-009`'s schema has no
+**The seventh scenario, and why T08 did not build it.** `ATT-P0-009`'s schema had no
 `anomaly_detection`-shaped key and the schema is CLOSED (an unknown key is a
-load-time error), so expressing it would mean inventing T23's interface nine
-tasks early. Ruled by `ADR-031`, registered as `OSF-T08-06`, `resolve_by: T23`.
+load-time error), so T08 could not express it without inventing T23's interface
+nine tasks early (`ADR-031`, `OSF-T08-06`). T23 added the key
+(`scenario.anomaly_detection {enabled, model_id}`, `ADR-046`) and the file is now
+generated like the other six. It equals `SCN_DEMO_STRESS_OPT_BREAKDOWN_SEED42` except
+for its id and `enabled: true`, so the pair isolates the detector. The detector only
+raises a trigger and stores it (`EQUIPMENT_ANOMALY_LOG`); nothing acts on it, and
+dispatch is identical with it off and on (`INV-T23-02`, `OSF-T23-01`). The run row
+says whether detection was DISABLED, ACTIVE or DEGRADED.
 
 **Why every id ends in `SEED42`, and what that costs.** All scenarios share one
 master seed and nothing specifies replications, so each scenario yields exactly
@@ -309,19 +315,18 @@ retrospective — it needs the output data first. No warm-up length is set; ruli
 `O.3`.
 
 **A number PREDICTED at seed time and a number MEASURED from a run are two
-different quantities, and this system currently produces only the first.** The
-FAB REFERENCE REPORT ships inside the image carrying an X-factor computed from
-queueing theory before anything has run; `ATT-P2-001`'s ten KPIs contain no
-achieved X-factor, so nothing the simulation produces is ever compared against
-it. Registered as `OSF-T10-02` (resolve_by T19), and the reason it matters is
-the one §4 exists for: a shipped number whose PREMISE is not stated beside it
-is read as a measurement. The premise it rests on — the service-time
-distribution and its coefficient of variation — is a declared modelling choice
-of this project with no external source (`docs/task_cards/T10.md` `Q-SOURCE`),
-and a second premise it rests on is currently WRONG rather than merely
-unsourced: the outage term assumes preemption in a fab whose `ACC-DOWN-001`
-forbids it - since T16 DECLARED a conservative approximation with its
-measured over-prediction stated in the report (`OSF-T10-03` closed). Read the report's own
-self-description block before quoting any figure from it.
+different quantities, and the report ships only the first.** The FAB REFERENCE
+REPORT carries an X-factor computed from queueing theory before anything has run.
+Since T19 a run's `kpi_records` carry an achieved-X-factor diagnostic beside that
+prediction with the basis of both (`INV-T19-05`, `ADR-040`; `OSF-T10-02` is
+closed), so the two can be read together - but the diagnostic is not one of the
+ten hashed KPIs, and a shipped number whose PREMISE is not stated beside it is
+still read as a measurement. The premise it rests on - the service-time
+distribution and its coefficient of variation - is a declared modelling choice of
+this project with no external source (`docs/task_cards/T10.md` `Q-SOURCE`). The
+outage term assumes preemption in a fab whose `ACC-DOWN-001` forbids it - since
+T16 a DECLARED conservative approximation with its measured over-prediction stated
+in the report (`OSF-T10-03` closed). Read the report's own self-description block
+before quoting any figure from it.
 
 ---

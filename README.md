@@ -36,7 +36,7 @@ The merge commit is the one in the private repository's `main` branch.
 | [2 · Data](springs/S2-data.md) | SQLite schema, single write pipeline, seed generator | Complete | 2026-08-16 | `8b52808` |
 | [3 · Simulation core](springs/S3-simulation-core.md) | Event bus, equipment and lot agents, run assembly, writers | Complete | 2026-09-09 | `3ca1b19` |
 | [4 · Online decision](springs/S4-online-decision.md) | Priority resolver, CP-SAT planner, downtime model, GA/PSO strategy, hot lots | Complete | 2026-11-01 | `0f168c1` |
-| 5 · Analytics / AI | ETL, RAG embeddings, MCP tools, Fab Copilot, anomaly model | In progress | — | — |
+| [5 · Analytics / AI](springs/S5-analytics-ai.md) | ETL, RAG embeddings, MCP tools, Fab Copilot, anomaly model | Complete | 2026-12-13 | `3b7d5a0` |
 | 6 · UI / Ops | Dashboard, scenario comparison, Kubernetes packaging, monitoring | Planned | — | — |
 | 7 · Quality / evidence / demo | Tests, acceptance and security, CI/CD, AI development journal, final demo script | Planned | — | — |
 

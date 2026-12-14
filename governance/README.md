@@ -1,7 +1,7 @@
 # How the project is governed
 
 > A condensed summary, written for this repository, of the rules in the private
-> repository's instruction file for the AI agent (about 3,700 lines). The rules themselves cite
+> repository's instruction file for the AI agent (about 4,100 lines). The rules themselves cite
 > internal decision and finding ids that cannot be resolved here, so they are
 > summarised rather than excerpted. The original text can be shown on request.
 > Task ids (T01 ... T32) refer to the execution plan in
@@ -84,10 +84,14 @@ instead of four symptoms ruled four times.
    and what was not checked. A stop is never approval to commit, push or merge.
 5. **Independent review** by a fresh-context reviewer agent against the architecture
    rules and the specification. Several tasks found a high-severity defect only in a
-   second or third round, after the first fixes had been reported done.
+   second or third round, after the first fixes had been reported done. Each finding is
+   checked against the code and earlier rulings before it is accepted or rejected, and
+   classed as a shipped defect, instrument precision or wording before a fix is chosen.
 6. **Close**: the definition-of-done checklist, a journal entry with real figures, a
    dependency-advisory scan of the lockfile, the project state written from command
-   output rather than memory, then the owner's approval to merge.
+   output rather than memory, then the owner's approval to merge. A Spring's last task
+   adds a security check of the toolchain and environment and the update of this
+   repository.
 
 ## 5. Non-negotiables
 
@@ -103,7 +107,7 @@ instead of four symptoms ruled four times.
 
 ## 6. Traps recorded so they are not stepped on twice
 
-The original file keeps a list of about forty such traps, each with the measurement
+The original file keeps a list of about fifty such traps, each with the measurement
 that found it. Three examples:
 
 - **A bug invisible on the shipped data.** A scaling factor was applied on both sides of

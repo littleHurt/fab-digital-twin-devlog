@@ -1,4 +1,4 @@
-> **Excerpt** from the private repository `fab-digital-twin`, file `docs/domain_knowledge_references.md`, at commit `3a016e06d6b1` (2026-11-02).
+> **Excerpt** from the private repository `fab-digital-twin`, file `docs/domain_knowledge_references.md`, at commit `57eddeec2f3d` (2026-12-14).
 > Published unchanged except for redaction of local paths and private names. Links and file references that point outside this repository do not resolve here.
 
 # Domain Knowledge References
@@ -1752,6 +1752,14 @@ Welch's method after the fact — it already does, via `WIP_SNAPSHOT`), `T19`
 value, `ADR-022`'s reasoning for `snapshot_interval_sim_minutes` — a digest
 cannot recover a value it did not store — applies identically, and the same ADR
 shape is the right precedent to reuse.
+
+**Annotation 2026-11-02 (T19, owner-ruled; the ruling above is left as written).** T19 does NOT exclude the
+transient: its canonical KPIs are full-horizon with the window stated (`docs/task_cards/T19.md` `INV-T19-04`). The
+premise moved in two ways once output existed: (a) the method this ruling names is stated over replications (C10's
+"replication-deletion"), and the project runs one per scenario (O.1); (b) a single-path probe (a 12-hour moving
+average of WIP, settled when within 10% of its second-half mean; the band is the probe's own criterion) never settled
+on the three STRESS runs and settled on CALM only from 8670 of 10080 sim-min. The exclusion is handed on, with
+replications and F15, as `docs/open_structural_findings.md` `OSF-T19-01` (resolve_by T25).
 
 ### O.4 — Executable form of these three rulings
 
