@@ -60,6 +60,13 @@ not claim a failing test or a reachable advisory forced it.
 - **A seam test that could not see the fault.** With the dashboard pointed at a missing
   database the end-to-end test still passed, because the pages load their data after they
   are served. The claim was narrowed and the gap handed to the next Spring.
+- **A library with telemetry on by default.** `onnxruntime`, which runs the retrieval and
+  anomaly models, ships that way. A warning in a pod log brought it up; the same warning had
+  been seen in the previous Spring and left undecided. Switching it off in the image was not
+  enough, because the tool server the Copilot starts as a child process receives only a few
+  environment variables, so the code now switches it off itself. No outbound connection was
+  observed before or after; the switch is checked by the library's warning, not by watching
+  traffic.
 
 ## Keeping the project healthy
 - A Spring-end security check of packages, toolchain and environment, recorded also when
