@@ -1,4 +1,4 @@
-> **Excerpt** from the private repository `fab-digital-twin`, file `docs/domain_knowledge_references.md`, at commit `57eddeec2f3d` (2026-12-14).
+> **Excerpt** from the private repository `fab-digital-twin`, file `docs/domain_knowledge_references.md`, at commit `3a4aae81dfb9` (2027-01-01).
 > Published unchanged except for redaction of local paths and private names. Links and file references that point outside this repository do not resolve here.
 
 # Domain Knowledge References

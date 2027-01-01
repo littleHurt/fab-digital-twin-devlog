@@ -1,7 +1,7 @@
 # How the project is governed
 
 > A condensed summary, written for this repository, of the rules in the private
-> repository's instruction file for the AI agent (about 4,100 lines). The rules themselves cite
+> repository's instruction file for the AI agent (about 3,800 lines, with the closed history moved to a second file). The rules themselves cite
 > internal decision and finding ids that cannot be resolved here, so they are
 > summarised rather than excerpted. The original text can be shown on request.
 > Task ids (T01 ... T32) refer to the execution plan in
@@ -98,6 +98,9 @@ instead of four symptoms ruled four times.
 - The execution plan is the default order; leaving it needs evidence, never convenience.
 - Commit, push, merge and each full coverage run happen only on the owner's word in
   that turn; finishing work is not a request to publish it.
+- One approval may cover a numbered list of actions with stop conditions, and an action
+  that goes against an earlier ruling names it. Commit, push, merge, coverage runs and
+  deletion are never on such a list.
 - No test result is recorded that was not actually run in that session.
 - The first introduction of outside code or data (a new package, a changed base image,
   a downloaded model) is a security-relevant step: safeguards are listed and chosen
@@ -107,7 +110,7 @@ instead of four symptoms ruled four times.
 
 ## 6. Traps recorded so they are not stepped on twice
 
-The original file keeps a list of about fifty such traps, each with the measurement
+The original file keeps a list of about sixty such traps, each with the measurement
 that found it. Three examples:
 
 - **A bug invisible on the shipped data.** A scaling factor was applied on both sides of

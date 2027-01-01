@@ -1,4 +1,4 @@
-> **Excerpt** from the private repository `fab-digital-twin`, file `docs/system_overview_diagrams.md`, at commit `57eddeec2f3d` (2026-12-14).
+> **Excerpt** from the private repository `fab-digital-twin`, file `docs/system_overview_diagrams.md`, at commit `3a4aae81dfb9` (2027-01-01).
 > Published unchanged except for redaction of local paths and private names. Links and file references that point outside this repository do not resolve here.
 
 ## 0. Provenance — when this was written, and against what
@@ -219,7 +219,7 @@ nine tasks early (`ADR-031`, `OSF-T08-06`). T23 added the key
 generated like the other six. It equals `SCN_DEMO_STRESS_OPT_BREAKDOWN_SEED42` except
 for its id and `enabled: true`, so the pair isolates the detector. The detector only
 raises a trigger and stores it (`EQUIPMENT_ANOMALY_LOG`); nothing acts on it, and
-dispatch is identical with it off and on (`INV-T23-02`, `OSF-T23-01`). The run row
+dispatch is identical with it off and on (`INV-T23-02`, `MA-023`). The run row
 says whether detection was DISABLED, ACTIVE or DEGRADED.
 
 **Why every id ends in `SEED42`, and what that costs.** All scenarios share one

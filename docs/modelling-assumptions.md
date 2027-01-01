@@ -22,6 +22,7 @@ the same change that introduces a new simplification.
 | **Rework loops** | Needs an inspection model; same missing quality layer as yield. | Cycle time and throughput are somewhat **optimistic**, the opposite direction from the three rows above. |
 | **Lot size affecting process time** | Only one lot size exists in the modelled fab. | No bias today; equal durations are not a claim that lot size never matters. |
 | **Release control** (WIP caps and similar) | No planned task builds it, and a WIP cap would make the stability check pass trivially. | Lots are released as orders arrive; due dates use a declared factor of twice the total process time, not a due-date policy. |
+| **A reaction to an equipment anomaly signal** | The detector is observation-only by design: it records a trigger, and no dispatch, planning or maintenance step reads it. An unsupervised score carries no recovery time and is not a failure. | Run results are the same with detection on or off; no benefit from early warning can appear. |
 | **Labour, shifts, materials, order-fulfilment status, wafer-level tracking** | No part of the system consumes them. | None. The data tables exist for completeness; nothing reads them, and the register says so. |
 
 ## 2. How the fab's shape is constrained

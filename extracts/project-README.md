@@ -1,4 +1,4 @@
-> **Excerpt** from the private repository `fab-digital-twin`, file `README.md`, at commit `57eddeec2f3d` (2026-12-14).
+> **Excerpt** from the private repository `fab-digital-twin`, file `README.md`, at commit `3a4aae81dfb9` (2027-01-01).
 > Published unchanged except for redaction of local paths and private names. Links and file references that point outside this repository do not resolve here.
 
 # Fab Digital Twin
@@ -57,8 +57,17 @@ anomaly detector, a frozen ONNX model that raises an observation-only trigger
 (T23). The model does not beat the simple baselines in the recorded evaluation;
 what it demonstrates is the mechanism, not predictive skill.
 
-**Next: Spring 6 · UI and Ops** — the dashboard, scenario comparison, the
-Helm deployment and the monitoring demo.
+**Spring 6 · UI and Ops — complete.** A NiceGUI dashboard (T24); scenario
+comparison over DuckDB (T25); a Helm chart with one persistent volume and health
+probes (T26); and an opt-in Netdata monitoring demo, off by default (T27). The
+cluster results were measured on one Docker Desktop node (x86_64); arm64 and a
+real node are not demonstrated.
+
+The Netdata demo references the vendor's image and does not redistribute it. The
+agent is GPLv3+, its dashboard is closed source (NCUL1), and your browser may load
+the dashboard from the vendor.
+
+**Next: Spring 7 · Quality** — tests, CI, release checks and the demo script.
 
 This section tracks Spring-level state only. Which task is in flight, and every
 design ruling in force, lives in `.claude/CLAUDE.md`; the full Spring/Stage/Task
@@ -105,7 +114,7 @@ full layer contract.
 | Reactive | self-written GA / PSO (no dependency; `docs/adr/ADR-030`) |
 | UI | NiceGUI (the only GUI); scenario compare is a DuckDB-backed backend behind the `ScenarioCompareResult` DTO |
 | AI | MCP read-only tools + pydantic-ai + RAG over `docs/` |
-| Packaging | uv · Python 3.12 · Docker · Helm · one RWO PVC at `/app/data` |
+| Packaging | uv 0.13.15 · Python 3.14.11 · Docker · Helm · one RWO PVC at `/app/data` |
 
 Substituting any of these requires an ADR. Three dependency rulings are already
 in force and must not be undone. `taipy-core` was **retired** by
@@ -121,7 +130,8 @@ package and no longer caps numpy.
 
 ## Quickstart
 
-Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
+Requires [uv](https://docs.astral.sh/uv/) 0.13.15 exactly (`required-version`; another uv refuses
+to run here) and Python 3.14.11 (`docs/adr/ADR-051`).
 
 ```bash
 uv sync                     # install runtime + dev dependencies from uv.lock
